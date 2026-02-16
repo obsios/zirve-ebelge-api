@@ -1,0 +1,1170 @@
+{
+    "info": {
+        "_postman_id": "zirve-ebelge-api-tam",
+        "name": "Zirve E-Belge API - Tam Koleksiyon",
+        "description": "Zirve E-Belge API sistemi icin tum istek adimlari.\n\nKullanim:\n1. Bu koleksiyonu Postman'e import ediniz.\n2. Bir Environment olusturup asagidaki degiskenleri tanimlayiniz:\n   - email: Giris e-posta adresiniz\n   - password: Sifreniz\n   - taxNumber: Kendi VKN'niz\n   - targetVkn: Sorgulanacak mukellef VKN\n   - targetTckn: Sorgulanacak mukellef TCKN\n3. Istekleri siraya gore calistiriniz.\n4. Test Scripts otomatik olarak token ve userId degerlerini kaydeder.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "email",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "password",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "taxNumber",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "targetVkn",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "targetTckn",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "A) Kimlik Dogrulama (Auth)",
+            "item": [
+                {
+                    "name": "1. Kayit Sayfasi Cookie Al",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "// Cookie'ler otomatik olarak Postman Cookie Jar'a kaydedilir.",
+                                    "pm.test('Kayit sayfasi alindi', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "User-Agent",
+                                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+                            }
+                        ],
+                        "url": "https://idmregister.zirveyazilim.net/register",
+                        "description": "Kayit sayfasini acarak antiforgery cookie'sini alir. Bu cookie bir sonraki adimda kullanilacaktir."
+                    }
+                },
+                {
+                    "name": "2. Kayit Ol (Register)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded; charset=UTF-8"
+                            },
+                            {
+                                "key": "X-Requested-With",
+                                "value": "XMLHttpRequest"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "*/*"
+                            },
+                            {
+                                "key": "Origin",
+                                "value": "https://idmregister.zirveyazilim.net"
+                            },
+                            {
+                                "key": "Referer",
+                                "value": "https://idmregister.zirveyazilim.net/register"
+                            }
+                        ],
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "model[firstName]",
+                                    "value": "Ad",
+                                    "description": "Kullanici adi"
+                                },
+                                {
+                                    "key": "model[lastName]",
+                                    "value": "Soyad",
+                                    "description": "Kullanici soyadi"
+                                },
+                                {
+                                    "key": "model[email]",
+                                    "value": "{{email}}",
+                                    "description": "E-posta adresi"
+                                },
+                                {
+                                    "key": "model[password]",
+                                    "value": "{{password}}",
+                                    "description": "Sifre"
+                                },
+                                {
+                                    "key": "model[repeatPassword]",
+                                    "value": "{{password}}",
+                                    "description": "Sifre tekrari"
+                                },
+                                {
+                                    "key": "model[acceptTermsOfService]",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "model[acceptProcessingPersonalData]",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "model[acceptInformationSharing]",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "model[credentials][0][value]",
+                                    "value": "{{password}}"
+                                },
+                                {
+                                    "key": "model[credentials][0][temporary]",
+                                    "value": "false"
+                                },
+                                {
+                                    "key": "model[credentials][0][type]",
+                                    "value": "password"
+                                }
+                            ]
+                        },
+                        "url": "https://idmregister.zirveyazilim.net/Register",
+                        "description": "Yeni kullanici olusturur. Oncesinde Adim 1'den cookie alinmis olmalidir."
+                    }
+                },
+                {
+                    "name": "3. Giris Sayfasi Al (Login Action URL)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "// HTML'den form action URL'sini cikart",
+                                    "const html = pm.response.text();",
+                                    "const actionMatch = html.match(/action=\"([^\"]+)\"/);",
+                                    "if (actionMatch) {",
+                                    "    let actionUrl = actionMatch[1].replace(/&amp;/g, '&');",
+                                    "    pm.environment.set('loginActionUrl', actionUrl);",
+                                    "    console.log('Login Action URL kaydedildi:', actionUrl);",
+                                    "    pm.test('Login Action URL bulundu', function() { pm.expect(actionUrl).to.not.be.empty; });",
+                                    "} else {",
+                                    "    console.error('HATA: Form action URL bulunamadi!');",
+                                    "    pm.test('Login Action URL bulunamadi', function() { pm.expect.fail('action URL yok'); });",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "protocolProfileBehavior": {
+                        "followRedirects": true
+                    },
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "User-Agent",
+                                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/protocol/openid-connect/auth?client_id=zirve-desktop&redirect_uri=wss://keycloak/signin-callback&response_type=code&scope=openid+profile+email&code_challenge_method=plain&code_challenge=qMkKMrE_GXCugfASFWUGQvOmrLnVEjddC7F8Wt0wcOI&state=8c3cb0b70a8b4dbb8089032932311c6c",
+                            "protocol": "https",
+                            "host": [
+                                "onlinekullanici",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "auth",
+                                "realms",
+                                "Zirve",
+                                "protocol",
+                                "openid-connect",
+                                "auth"
+                            ],
+                            "query": [
+                                {
+                                    "key": "client_id",
+                                    "value": "zirve-desktop"
+                                },
+                                {
+                                    "key": "redirect_uri",
+                                    "value": "wss://keycloak/signin-callback"
+                                },
+                                {
+                                    "key": "response_type",
+                                    "value": "code"
+                                },
+                                {
+                                    "key": "scope",
+                                    "value": "openid profile email"
+                                },
+                                {
+                                    "key": "code_challenge_method",
+                                    "value": "plain"
+                                },
+                                {
+                                    "key": "code_challenge",
+                                    "value": "qMkKMrE_GXCugfASFWUGQvOmrLnVEjddC7F8Wt0wcOI"
+                                },
+                                {
+                                    "key": "state",
+                                    "value": "8c3cb0b70a8b4dbb8089032932311c6c"
+                                }
+                            ]
+                        },
+                        "description": "OAuth2 giris sayfasini alir. Test script'i HTML'den form action URL'sini cikartip loginActionUrl degiskenine kaydeder."
+                    }
+                },
+                {
+                    "name": "4. Kullanici Bilgisi Gonder (Auth Code Al)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "// 302 Redirect yanitindan authorization code'u cikart",
+                                    "if (pm.response.code === 302) {",
+                                    "    const location = pm.response.headers.get('Location');",
+                                    "    if (location) {",
+                                    "        const codeMatch = location.match(/code=([^&]+)/);",
+                                    "        if (codeMatch) {",
+                                    "            pm.environment.set('authCode', codeMatch[1]);",
+                                    "            console.log('Auth Code kaydedildi:', codeMatch[1]);",
+                                    "            pm.test('Auth Code alindi', function() { pm.expect(codeMatch[1]).to.not.be.empty; });",
+                                    "        }",
+                                    "    }",
+                                    "} else {",
+                                    "    pm.test('Giris basarisiz - 302 bekleniyor', function() { pm.expect.fail('Yanit kodu: ' + pm.response.code); });",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "protocolProfileBehavior": {
+                        "followRedirects": false
+                    },
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+                            },
+                            {
+                                "key": "Origin",
+                                "value": "https://onlinekullanici.zirveyazilim.net"
+                            }
+                        ],
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "username",
+                                    "value": "{{email}}",
+                                    "description": "E-posta adresi"
+                                },
+                                {
+                                    "key": "password",
+                                    "value": "{{password}}",
+                                    "description": "Sifre"
+                                },
+                                {
+                                    "key": "credentialId",
+                                    "value": "",
+                                    "description": "Bos gonderilir"
+                                }
+                            ]
+                        },
+                        "url": "{{loginActionUrl}}",
+                        "description": "ONEMLI: Settings > Automatically follow redirects KAPALI olmalidir.\nBu istek Adim 3'ten alinan loginActionUrl'ye yapilir.\n302 yanitindaki Location header'indan code parametresi alinir."
+                    }
+                },
+                {
+                    "name": "5. Token Al (Code -> Token)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const jsonData = pm.response.json();",
+                                    "if (jsonData.access_token) {",
+                                    "    pm.environment.set('accessToken', jsonData.access_token);",
+                                    "    pm.environment.set('refreshToken', jsonData.refresh_token);",
+                                    "    console.log('Access Token ve Refresh Token kaydedildi.');",
+                                    "    pm.test('Token alindi', function() { pm.expect(jsonData.access_token).to.not.be.empty; });",
+                                    "    ",
+                                    "    // Token icinden tenantId cikart",
+                                    "    try {",
+                                    "        const payload = JSON.parse(atob(jsonData.access_token.split('.')[1]));",
+                                    "        if (payload.tenants && payload.tenants.length > 0) {",
+                                    "            pm.environment.set('tenantId', payload.tenants[0]);",
+                                    "            console.log('Tenant ID kaydedildi:', payload.tenants[0]);",
+                                    "        }",
+                                    "    } catch(e) { console.log('Token parse edilemedi:', e.message); }",
+                                    "} else {",
+                                    "    pm.test('Token alinamadi', function() { pm.expect.fail(JSON.stringify(jsonData)); });",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            }
+                        ],
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "client_id",
+                                    "value": "zirve-desktop",
+                                    "description": "Sabit deger"
+                                },
+                                {
+                                    "key": "grant_type",
+                                    "value": "authorization_code",
+                                    "description": "Sabit deger"
+                                },
+                                {
+                                    "key": "code",
+                                    "value": "{{authCode}}",
+                                    "description": "Adim 4'ten alinan kod"
+                                },
+                                {
+                                    "key": "redirect_uri",
+                                    "value": "wss://keycloak/signin-callback",
+                                    "description": "Sabit deger"
+                                },
+                                {
+                                    "key": "code_verifier",
+                                    "value": "qMkKMrE_GXCugfASFWUGQvOmrLnVEjddC7F8Wt0wcOI",
+                                    "description": "Sabit deger"
+                                }
+                            ]
+                        },
+                        "url": "https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/protocol/openid-connect/token",
+                        "description": "Authorization code ile access_token ve refresh_token alir.\nOtomatik olarak accessToken, refreshToken ve tenantId degiskenlerini kaydeder."
+                    }
+                },
+                {
+                    "name": "6. Token Yenile (Refresh)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const jsonData = pm.response.json();",
+                                    "if (jsonData.access_token) {",
+                                    "    pm.environment.set('accessToken', jsonData.access_token);",
+                                    "    pm.environment.set('refreshToken', jsonData.refresh_token);",
+                                    "    pm.test('Token yenilendi', function() { pm.expect(jsonData.access_token).to.not.be.empty; });",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            }
+                        ],
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "client_id",
+                                    "value": "zirve-desktop"
+                                },
+                                {
+                                    "key": "grant_type",
+                                    "value": "refresh_token"
+                                },
+                                {
+                                    "key": "refresh_token",
+                                    "value": "{{refreshToken}}"
+                                }
+                            ]
+                        },
+                        "url": "https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/protocol/openid-connect/token",
+                        "description": "Token suresi dolunca yeni access_token almak icin kullanilir."
+                    }
+                },
+                {
+                    "name": "7. E-Belge Oturumu Ac (Fatura Auth)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const jsonData = pm.response.json();",
+                                    "if (jsonData.result) {",
+                                    "    pm.environment.set('faturaUserId', jsonData.result);",
+                                    "    console.log('Fatura User ID kaydedildi:', jsonData.result);",
+                                    "    pm.test('Fatura Auth basarili', function() { pm.expect(jsonData.result).to.not.be.empty; });",
+                                    "} else {",
+                                    "    pm.test('Fatura Auth basarisiz', function() { pm.expect.fail(JSON.stringify(jsonData)); });",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"{{email}}\",\n    \"password\": \"{{password}}\",\n    \"taxNumber\": \"{{taxNumber}}\",\n    \"sourceApplication\": \"Müşavir\",\n    \"company\": 2\n}"
+                        },
+                        "url": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/authenticate",
+                        "description": "E-Belge servisine ayri kimlik dogrulamasi yapar.\nDonen result degeri (UUID) bundan sonraki tum belge sorgularinda userId olarak kullanilir."
+                    }
+                }
+            ],
+            "description": "Kayit olma, giris yapma, token alma ve E-Belge oturumu acma islemleri."
+        },
+        {
+            "name": "B) Gelen Belgeler (InvoiceWay=2)",
+            "item": [
+                {
+                    "name": "Gelen E-Arsiv Fatura (DocumentType=1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2026/01/02&InvoiceWay=2&DocumentType=1",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}",
+                                    "description": "Sorgulanacak mukellef VKN"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}",
+                                    "description": "Sorgulanacak mukellef TCKN"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2026/01/02",
+                                    "description": "Sorgulanacak gun (YYYY/MM/DD)"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "2",
+                                    "description": "2 = Gelen"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "1",
+                                    "description": "1 = E-Arsiv Fatura"
+                                }
+                            ]
+                        },
+                        "description": "Bize gelen e-arsiv/e-faturalari sorgular.\nBulunursa: {result: [{sellerTaxNumber, documentNumber}]}\nBulunamazsa: {errorMessage: {code: 1207}, isSuccess: false}"
+                    }
+                },
+                {
+                    "name": "Gelen E-Mustahsil Makbuzu (DocumentType=2)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2026/01/04&InvoiceWay=2&DocumentType=2",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2026/01/04",
+                                    "description": "Sorgulanacak gun"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "2",
+                                    "description": "2 = Gelen"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "2",
+                                    "description": "2 = E-Mustahsil Makbuzu"
+                                }
+                            ]
+                        },
+                        "description": "Bize gelen e-mustahsil makbuzlarini sorgular."
+                    }
+                },
+                {
+                    "name": "Gelen E-SMM (DocumentType=3)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2026/01/02&InvoiceWay=2&DocumentType=3",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2026/01/02",
+                                    "description": "Sorgulanacak gun"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "2",
+                                    "description": "2 = Gelen"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "3",
+                                    "description": "3 = E-Serbest Meslek Makbuzu (SMM)"
+                                }
+                            ]
+                        },
+                        "description": "Bize gelen e-serbest meslek makbuzlarini (SMM) sorgular."
+                    }
+                }
+            ],
+            "description": "Gelen (InvoiceWay=2) belgeler: E-Arsiv Fatura, E-Mustahsil, E-SMM"
+        },
+        {
+            "name": "C) Giden Belgeler (InvoiceWay=1)",
+            "item": [
+                {
+                    "name": "Giden E-Arsiv Fatura (DocumentType=1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2025/12/01&InvoiceWay=1&DocumentType=1",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2025/12/01",
+                                    "description": "Sorgulanacak gun"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "1",
+                                    "description": "1 = Giden"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "1",
+                                    "description": "1 = E-Arsiv Fatura"
+                                }
+                            ]
+                        },
+                        "description": "Bizden giden e-arsiv/e-faturalari sorgular."
+                    }
+                },
+                {
+                    "name": "Giden E-Mustahsil Makbuzu (DocumentType=2)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2025/12/08&InvoiceWay=1&DocumentType=2",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2025/12/08",
+                                    "description": "Sorgulanacak gun"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "1",
+                                    "description": "1 = Giden"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "2",
+                                    "description": "2 = E-Mustahsil Makbuzu"
+                                }
+                            ]
+                        },
+                        "description": "Bizden giden e-mustahsil makbuzlarini sorgular."
+                    }
+                },
+                {
+                    "name": "Giden E-SMM (DocumentType=3)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents?TaxPayerTaxNumber={{targetVkn}}&TaxPayerIdentityNumber={{targetTckn}}&Date=2025/12/03&InvoiceWay=1&DocumentType=3",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}"
+                                },
+                                {
+                                    "key": "TaxPayerIdentityNumber",
+                                    "value": "{{targetTckn}}"
+                                },
+                                {
+                                    "key": "Date",
+                                    "value": "2025/12/03",
+                                    "description": "Sorgulanacak gun"
+                                },
+                                {
+                                    "key": "InvoiceWay",
+                                    "value": "1",
+                                    "description": "1 = Giden"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "3",
+                                    "description": "3 = E-SMM"
+                                }
+                            ]
+                        },
+                        "description": "Bizden giden e-serbest meslek makbuzlarini sorgular."
+                    }
+                }
+            ],
+            "description": "Giden (InvoiceWay=1) belgeler: E-Arsiv Fatura, E-Mustahsil, E-SMM"
+        },
+        {
+            "name": "D) Belge Icerigi (XML / PDF)",
+            "item": [
+                {
+                    "name": "XML / PDF Al (E-Arsiv Fatura Ornegi)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/sellers/8830347477/documents/VPS2026000610085",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "sellers",
+                                "8830347477",
+                                "documents",
+                                "VPS2026000610085"
+                            ]
+                        },
+                        "description": "Belge icerigini (XML veya PDF) alir.\n\nURL'deki degerlerin aciklamasi:\n- {{faturaUserId}} : Adim 7'den alinan userId\n- 8830347477 : Belge sorgusundan (Adim B/C) donen sellerTaxNumber\n- VPS2026000610085 : Belge sorgusundan (Adim B/C) donen documentNumber\n\nE-Arsiv Fatura icin duz XML doner.\nE-SMM icin PDF formatinda icerik doner."
+                    }
+                },
+                {
+                    "name": "XML / PDF Al (E-SMM Ornegi)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/sellers/33307713366/documents/SMM2025000000003",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "sellers",
+                                "33307713366",
+                                "documents",
+                                "SMM2025000000003"
+                            ]
+                        },
+                        "description": "E-SMM belgesi icerigi icin ornek.\nSeller Tax: 33307713366 (belgeden alinan deger)\nDocument: SMM2025000000003 (belgeden alinan deger)\nYanit olarak PDF icerik gelir."
+                    }
+                }
+            ],
+            "description": "Belge listeleme adiminda bulunan sellerTaxNumber ve documentNumber degerleriyle belgenin icerigi (XML veya PDF) cekilir."
+        },
+        {
+            "name": "E) Internet VD Dogrulamasi",
+            "item": [
+                {
+                    "name": "Gelen Fatura Dogrulama (Tarih Aralikli)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{{faturaUserId}}/documents/incoming?TaxPayerTaxNumber={{targetVkn}}&StartDate=2026/01/01&EndDate=2026/01/06&DocumentType=1",
+                            "protocol": "https",
+                            "host": [
+                                "ebelgeurl",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "user-management",
+                                "users",
+                                "{{faturaUserId}}",
+                                "documents",
+                                "incoming"
+                            ],
+                            "query": [
+                                {
+                                    "key": "TaxPayerTaxNumber",
+                                    "value": "{{targetVkn}}",
+                                    "description": "Mukellef VKN"
+                                },
+                                {
+                                    "key": "StartDate",
+                                    "value": "2026/01/01",
+                                    "description": "Baslangic tarihi (YYYY/MM/DD)"
+                                },
+                                {
+                                    "key": "EndDate",
+                                    "value": "2026/01/06",
+                                    "description": "Bitis tarihi (YYYY/MM/DD)"
+                                },
+                                {
+                                    "key": "DocumentType",
+                                    "value": "1",
+                                    "description": "1 = E-Arsiv Fatura"
+                                }
+                            ]
+                        },
+                        "description": "Gelen faturalari tarih araligi bazinda dogrular.\nNormal sorgularda (Bolum B) gun bazinda sorgu yapilir.\nBu endpoint ise tarih araligi ile calisir ve daha fazla detay dondurur:\n- documentNumber, validityDate, editDate\n- taxpayerTaxNumber, taxpayerTitle\n- shippingType (ELEKTRONIK / KAGIT)\n- currency, amountPayable, totalAmount, totalTaxAmount, exchangeRate\n\nURL'deki fark: /documents yerine /documents/incoming kullanilir.\nParametre farki: Date yerine StartDate ve EndDate kullanilir."
+                    }
+                }
+            ],
+            "description": "XML bulunamayan veya teyit edilmek istenen gelen faturalar icin haftalik tarih araliklariyla detayli sorgu yapilir."
+        },
+        {
+            "name": "F) Aylik Fatura Ozeti",
+            "item": [
+                {
+                    "name": "Aylik Ozet Sorgula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Charset",
+                                "value": "utf-8"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "User-Agent",
+                                "value": "Zirve"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://einvoiceservice-fs.zirveyazilim.net/api/v1/{{tenantId}}/taxpayers/invoices?FilterInput.IdentificationNumber={{targetVkn}}&FilterInput.InvoiceWay=2&FilterInput.StartDate=2026/01/01&FilterInput.EndDate=2026/01/31&FilterInput.Size=50&FilterInput.CurrentPage=1",
+                            "protocol": "https",
+                            "host": [
+                                "einvoiceservice-fs",
+                                "zirveyazilim",
+                                "net"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "{{tenantId}}",
+                                "taxpayers",
+                                "invoices"
+                            ],
+                            "query": [
+                                {
+                                    "key": "FilterInput.IdentificationNumber",
+                                    "value": "{{targetVkn}}",
+                                    "description": "Mukellef VKN"
+                                },
+                                {
+                                    "key": "FilterInput.InvoiceWay",
+                                    "value": "2",
+                                    "description": "1=Giden, 2=Gelen"
+                                },
+                                {
+                                    "key": "FilterInput.StartDate",
+                                    "value": "2026/01/01",
+                                    "description": "Ay baslangici"
+                                },
+                                {
+                                    "key": "FilterInput.EndDate",
+                                    "value": "2026/01/31",
+                                    "description": "Ay sonu"
+                                },
+                                {
+                                    "key": "FilterInput.Size",
+                                    "value": "50",
+                                    "description": "Sayfa basina kayit sayisi"
+                                },
+                                {
+                                    "key": "FilterInput.CurrentPage",
+                                    "value": "1",
+                                    "description": "Sayfa numarasi"
+                                }
+                            ]
+                        },
+                        "description": "Bir mukellefin belirli bir aydaki faturalarinin toplu ozetini alir.\n\nONEMLI: Bu istek farkli bir sunucu adresine yapilir: einvoiceservice-fs.zirveyazilim.net\ntenantId degeri access token icinden otomatik olarak alinir (Adim 5'te kaydedilir).\n\nYanit: {result: {currentPage, size, count, pages, items: [...], hasPrevious, hasNext}}"
+                    }
+                }
+            ],
+            "description": "Farkli sunucuya (einvoiceservice-fs) yapilan aylik fatura ozeti sorgusu."
+        }
+    ]
+}

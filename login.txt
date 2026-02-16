@@ -1,0 +1,174 @@
+başarısız login giden istek
+POST https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?session_code=EeUQ3M-MCuidhUtJgL2pjKZlO95lINtClZF9tk0CJfI&execution=ef38ac64-96da-4bc4-b6fa-a8a805b953d8&client_id=zirve-desktop&tab_id=EMJ4wmabyNQ HTTP/1.1
+Host: onlinekullanici.zirveyazilim.net
+Connection: keep-alive
+Content-Length: 67
+Cache-Control: max-age=0
+sec-ch-ua: "Not(A:Brand";v="8", "Chromium";v="144", "Microsoft Edge";v="144", "Microsoft Edge WebView2";v="144"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Windows"
+Origin: https://onlinekullanici.zirveyazilim.net
+Content-Type: application/x-www-form-urlencoded
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: navigate
+Sec-Fetch-User: ?1
+Sec-Fetch-Dest: document
+Referer: https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?client_id=zirve-desktop&tab_id=EMJ4wmabyNQ
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: tr,en;q=0.9,en-GB;q=0.8,en-US;q=0.7
+Cookie: AUTH_SESSION_ID=0bcc20f4-6241-44fb-943b-1e821dd7f19b.648c78da5af2; KC_RESTART=eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxODBiMzkyYi0zZGY3LTRjYjgtODNhMS04NmIxNjQ2MzQxMTcifQ.eyJjaWQiOiJ6aXJ2ZS1kZXNrdG9wIiwicHR5Ijoib3BlbmlkLWNvbm5lY3QiLCJydXJpIjoid3NzOi8va2V5Y2xvYWsvc2lnbmluLWNhbGxiYWNrIiwiYWN0IjoiQVVUSEVOVElDQVRFIiwibm90ZXMiOnsic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCIsImlzcyI6Imh0dHBzOi8vb25saW5la3VsbGFuaWNpLnppcnZleWF6aWxpbS5uZXQvYXV0aC9yZWFsbXMvWmlydmUiLCJyZXNwb25zZV90eXBlIjoiY29kZSIsImNvZGVfY2hhbGxlbmdlX21ldGhvZCI6InBsYWluIiwicmVkaXJlY3RfdXJpIjoid3NzOi8va2V5Y2xvYWsvc2lnbmluLWNhbGxiYWNrIiwic3RhdGUiOiI4YzNjYjBiNzBhOGI0ZGJiODA4OTAzMjkzMjMxMWM2YyIsImNvZGVfY2hhbGxlbmdlIjoicU1rS01yRV9HWEN1Z2ZBU0ZXVUdRdk9tckxuVkVqZGRDN0Y4V3Qwd2NPSSJ9fQ.Tg88RgvhgJeJRbQZjBiv-4Tq1xsSN2RgZr7WkFBQjow; _cfuvid=RvYVGuQau2a9aJBsmJ4aUXrrPL1zIl3znEuR5xb5ETs-1770745168.277207-1.0.1.1-jDgffRYqkE2Hk9BgoSerjFPxTBg5xnCZPcisTfH.WBo; __cf_bm=20StM2OzJ0tKd5IOOOf1evBVeuWweyrX33pdLimKwkk-1770745197.09325-1.0.1.1-a2SwEVvsTSkM63juftyh0qj8BeIoMhm6SEqMXYeLFbJbo76pPSn.ZMT1_kAmsQ44PY5eeLnv79sOtq9mK5PINvwtEzgnAmsYkZiNBROAh31SLf4V3bXvYhI1WP1.c9Oo
+
+username=zeyneptoprak%40obsios.com&password=123123777&credentialId=
+
+başarısz olunca gelen yanıt 
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="login-pf">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="robots" content="noindex, nofollow">
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Zirve Giriş yapın</title>
+    <link rel="icon" href="/auth/resources/grhkk/login/zirve_new/img/favicon.ico" />
+            <link href="/auth/resources/grhkk/login/zirve_new/node_modules/patternfly/dist/css/patternfly.css" rel="stylesheet" />
+            <link href="/auth/resources/grhkk/login/zirve_new/node_modules/patternfly/dist/css/patternfly-additions.css" rel="stylesheet" />
+            <link href="/auth/resources/grhkk/login/zirve_new/lib/zocial/zocial.css" rel="stylesheet" />
+            <link href="/auth/resources/grhkk/login/zirve_new/css/login.css" rel="stylesheet" />
+            <link href="/auth/resources/grhkk/login/zirve_new/css/login.css" rel="stylesheet" />
+<SCRIPT> if (typeof history.replaceState === 'function') {  history.replaceState({}, "some title", "https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?execution=ef38ac64-96da-4bc4-b6fa-a8a805b953d8&client_id=zirve-desktop&tab_id=EMJ4wmabyNQ"); }</SCRIPT></head>
+
+<body class="">
+  <div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+      <div id="kc-header-wrapper" class="">Zirve</div>
+    </div>
+    <div class="card-pf ">
+      <header class="login-pf-header">
+                <h1 id="kc-page-title">        Giriş yap
+
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+              <div class="alert alert-error">
+                  
+                  
+                  <span class="pficon pficon-error-circle-o"></span>
+                  
+                  <span class="kc-feedback-text">Geçersiz email ve şifre.</span>
+              </div>
+
+    <div id="kc-form" >
+      <div id="kc-form-wrapper" >
+            <form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?session_code=8u_sZSm2Nsy1Ns2qPNUsO1ZEMq7wb_hfugBxSEMjclA&amp;execution=ef38ac64-96da-4bc4-b6fa-a8a805b953d8&amp;client_id=zirve-desktop&amp;tab_id=EMJ4wmabyNQ" method="post">
+                <div class="form-group">
+                    <label for="username" class="control-label">Email</label>
+
+                        <input tabindex="1" id="username" class="form-control" name="username" value="zeyneptoprak@obsios.com"  type="text" autofocus autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="control-label">Şifre</label>
+                    <input tabindex="2" id="password" class="form-control" name="password" type="password" autocomplete="off" />
+                </div>
+
+                <div class="form-group login-pf-settings">
+                    <div id="kc-form-options">
+                            <div class="checkbox">
+                                <label>
+                                        <input tabindex="3" id="rememberMe" name="rememberMe" type="checkbox"> Beni hatırla
+                                </label>
+                            </div>
+                        </div>
+                        <div class="">
+                                <span><a tabindex="5" href="/auth/realms/Zirve/login-actions/reset-credentials?client_id=zirve-desktop&amp;tab_id=EMJ4wmabyNQ">Şifremi unuttum</a></span>
+                        </div>
+
+                  </div>
+
+                  <div id="kc-form-buttons" class="form-group">
+                      <input type="hidden" id="id-hidden-input" name="credentialId" />
+                      <input tabindex="4" class="btn btn-primary btn-block btn-lg" name="login" id="kc-login" type="submit" value="Giriş yap"/>
+                  </div>
+            </form>
+        </div>
+      </div>
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"94d613e1840246cbbfbed3aa131995d7","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+
+
+başarılı olunca giden 
+
+POST https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?session_code=8u_sZSm2Nsy1Ns2qPNUsO1ZEMq7wb_hfugBxSEMjclA&execution=ef38ac64-96da-4bc4-b6fa-a8a805b953d8&client_id=zirve-desktop&tab_id=EMJ4wmabyNQ HTTP/1.1
+Host: onlinekullanici.zirveyazilim.net
+Connection: keep-alive
+Content-Length: 64
+Cache-Control: max-age=0
+sec-ch-ua: "Not(A:Brand";v="8", "Chromium";v="144", "Microsoft Edge";v="144", "Microsoft Edge WebView2";v="144"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Windows"
+Origin: https://onlinekullanici.zirveyazilim.net
+Content-Type: application/x-www-form-urlencoded
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: navigate
+Sec-Fetch-User: ?1
+Sec-Fetch-Dest: document
+Referer: https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/login-actions/authenticate?execution=ef38ac64-96da-4bc4-b6fa-a8a805b953d8&client_id=zirve-desktop&tab_id=EMJ4wmabyNQ
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: tr,en;q=0.9,en-GB;q=0.8,en-US;q=0.7
+Cookie: AUTH_SESSION_ID=0bcc20f4-6241-44fb-943b-1e821dd7f19b.648c78da5af2; KC_RESTART=eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxODBiMzkyYi0zZGY3LTRjYjgtODNhMS04NmIxNjQ2MzQxMTcifQ.eyJjaWQiOiJ6aXJ2ZS1kZXNrdG9wIiwicHR5Ijoib3BlbmlkLWNvbm5lY3QiLCJydXJpIjoid3NzOi8va2V5Y2xvYWsvc2lnbmluLWNhbGxiYWNrIiwiYWN0IjoiQVVUSEVOVElDQVRFIiwibm90ZXMiOnsic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCIsImlzcyI6Imh0dHBzOi8vb25saW5la3VsbGFuaWNpLnppcnZleWF6aWxpbS5uZXQvYXV0aC9yZWFsbXMvWmlydmUiLCJyZXNwb25zZV90eXBlIjoiY29kZSIsImNvZGVfY2hhbGxlbmdlX21ldGhvZCI6InBsYWluIiwicmVkaXJlY3RfdXJpIjoid3NzOi8va2V5Y2xvYWsvc2lnbmluLWNhbGxiYWNrIiwic3RhdGUiOiI4YzNjYjBiNzBhOGI0ZGJiODA4OTAzMjkzMjMxMWM2YyIsImNvZGVfY2hhbGxlbmdlIjoicU1rS01yRV9HWEN1Z2ZBU0ZXVUdRdk9tckxuVkVqZGRDN0Y4V3Qwd2NPSSJ9fQ.Tg88RgvhgJeJRbQZjBiv-4Tq1xsSN2RgZr7WkFBQjow; _cfuvid=RvYVGuQau2a9aJBsmJ4aUXrrPL1zIl3znEuR5xb5ETs-1770745168.277207-1.0.1.1-jDgffRYqkE2Hk9BgoSerjFPxTBg5xnCZPcisTfH.WBo; __cf_bm=tkCOQp29eNTOK.DlDQeIdIJwrClDgAf31OY0MDGN4BQ-1770745218.5568905-1.0.1.1-8o5PyAMxiFJvzuTogmBxV0qUiVIBH.S4hfI.oLQ6tH.b.Tri5EtEcyRHW3qXEoxjyGp6CZ_59zGBfFahyp1lQEIAbNckpGO0OyCEPVV1Lx3U7CKV2gSQ0Ewnxx8EUjVu
+
+username=zeyneptoprak%40obsios.com&password=123123&credentialId=
+
+gelen :
+
+HTTP/1.1 302 Found
+Date: Tue, 10 Feb 2026 17:44:30 GMT
+Content-Length: 0
+Connection: keep-alive
+Cache-Control: no-store, must-revalidate, max-age=0
+P3P: CP="This is not a P3P policy!"
+X-XSS-Protection: 1; mode=block
+Location: wss://keycloak/signin-callback?state=8c3cb0b70a8b4dbb8089032932311c6c&session_state=0bcc20f4-6241-44fb-943b-1e821dd7f19b&code=eec0f0e2-243b-4c96-95eb-4be7004adf3e.0bcc20f4-6241-44fb-943b-1e821dd7f19b.59cc2e49-4e1b-4d2c-8287-fbcc4ca64441
+X-Frame-Options: SAMEORIGIN
+Content-Security-Policy: frame-src 'self'; frame-ancestors 'self'; object-src 'none';
+X-Robots-Tag: none
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+cf-cache-status: DYNAMIC
+Set-Cookie: KEYCLOAK_LOCALE=; Version=1; Comment=Expiring cookie; Expires=Thu, 01-Jan-1970 00:00:10 GMT; Max-Age=0; Path=/auth/realms/Zirve/; HttpOnly
+Set-Cookie: KC_RESTART=; Version=1; Expires=Thu, 01-Jan-1970 00:00:10 GMT; Max-Age=0; Path=/auth/realms/Zirve/; HttpOnly
+Set-Cookie: KEYCLOAK_IDENTITY=eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxODBiMzkyYi0zZGY3LTRjYjgtODNhMS04NmIxNjQ2MzQxMTcifQ.eyJleHAiOjE3NzMyNTEwNzAsImlhdCI6MTc3MDc0NTQ3MCwianRpIjoiZDNmMWRlNDUtMDAwZi00YjJlLWE1ZmMtOGE5NjExYjVkY2Y3IiwiaXNzIjoiaHR0cHM6Ly9vbmxpbmVrdWxsYW5pY2kuemlydmV5YXppbGltLm5ldC9hdXRoL3JlYWxtcy9aaXJ2ZSIsInN1YiI6IjA5MmNmYjVkLWQzNzUtNDY5MS1hNzVjLTI0NGFhZDI4OTJiNyIsInR5cCI6IlNlcmlhbGl6ZWQtSUQiLCJzZXNzaW9uX3N0YXRlIjoiMGJjYzIwZjQtNjI0MS00NGZiLTk0M2ItMWU4MjFkZDdmMTliIiwic3RhdGVfY2hlY2tlciI6InJVUm5iZEtWNVdaSEhSaUhnMmNMaUxodUV1QXVnLWEyejNZNlJaTldWVnMifQ.J9DTQhhV5oZ-q-zmQpfjGfsRSlc2SVBwTvCPlkKMp8Y; Version=1; Path=/auth/realms/Zirve/; SameSite=None; Secure; HttpOnly
+Set-Cookie: KEYCLOAK_IDENTITY_LEGACY=eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxODBiMzkyYi0zZGY3LTRjYjgtODNhMS04NmIxNjQ2MzQxMTcifQ.eyJleHAiOjE3NzMyNTEwNzAsImlhdCI6MTc3MDc0NTQ3MCwianRpIjoiZDNmMWRlNDUtMDAwZi00YjJlLWE1ZmMtOGE5NjExYjVkY2Y3IiwiaXNzIjoiaHR0cHM6Ly9vbmxpbmVrdWxsYW5pY2kuemlydmV5YXppbGltLm5ldC9hdXRoL3JlYWxtcy9aaXJ2ZSIsInN1YiI6IjA5MmNmYjVkLWQzNzUtNDY5MS1hNzVjLTI0NGFhZDI4OTJiNyIsInR5cCI6IlNlcmlhbGl6ZWQtSUQiLCJzZXNzaW9uX3N0YXRlIjoiMGJjYzIwZjQtNjI0MS00NGZiLTk0M2ItMWU4MjFkZDdmMTliIiwic3RhdGVfY2hlY2tlciI6InJVUm5iZEtWNVdaSEhSaUhnMmNMaUxodUV1QXVnLWEyejNZNlJaTldWVnMifQ.J9DTQhhV5oZ-q-zmQpfjGfsRSlc2SVBwTvCPlkKMp8Y; Version=1; Path=/auth/realms/Zirve/; HttpOnly
+Set-Cookie: KEYCLOAK_SESSION=Zirve/092cfb5d-d375-4691-a75c-244aad2892b7/0bcc20f4-6241-44fb-943b-1e821dd7f19b; Version=1; Expires=Wed, 11-Mar-2026 17:44:30 GMT; Max-Age=2505600; Path=/auth/realms/Zirve/; SameSite=None; Secure
+Set-Cookie: KEYCLOAK_SESSION_LEGACY=Zirve/092cfb5d-d375-4691-a75c-244aad2892b7/0bcc20f4-6241-44fb-943b-1e821dd7f19b; Version=1; Expires=Wed, 11-Mar-2026 17:44:30 GMT; Max-Age=2505600; Path=/auth/realms/Zirve/
+Set-Cookie: KEYCLOAK_REMEMBER_ME=; Version=1; Comment=Expiring cookie; Expires=Thu, 01-Jan-1970 00:00:10 GMT; Max-Age=0; Path=/auth/realms/Zirve/; HttpOnly
+set-cookie: __cf_bm=7UAB9yPnGcraRLROnlI9dXu5bnQ1OCW0zQzQtSvppAY-1770745470.439044-1.0.1.1-iTknrLzk5KpxidPz3PgAfIVvS2pPpw4vPrHqIBANhX5orPlvKIYUnjjmT0lvpMmEgW_OEy6_DU2gNTCla0OpTJypTlehm4dwiSGQVSnhBzmo3Wtx3qpHniCCQ.G1glkO; HttpOnly; Secure; Path=/; Domain=zirveyazilim.net; Expires=Tue, 10 Feb 2026 18:14:30 GMT
+Server-Timing: cfCacheStatus;desc="DYNAMIC"
+Server-Timing: cfEdge;dur=118,cfOrigin;dur=30
+Server: cloudflare
+CF-RAY: 9cbd6a36392be324-IST
+
+
+
+

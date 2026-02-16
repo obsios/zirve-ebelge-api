@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirve E-Belge API</title>
+    <meta name="description" content="Zirve E-Belge API Test ve Simulasyon Paneli">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f4f5f7;
+            --bg-card: #ffffff;
+            --bg-input: #f8f9fb;
+            --bg-code: #f1f3f5;
+            --bg-sidebar: #fafbfc;
+            --border: #e2e5ea;
+            --border-light: #eceef1;
+            --accent: #3b5998;
+            --accent-light: #4a6baf;
+            --accent-bg: rgba(59, 89, 152, 0.06);
+            --success: #2e7d32;
+            --success-bg: #f0f7f0;
+            --success-border: #c8e6c9;
+            --error: #c62828;
+            --error-bg: #fef0f0;
+            --error-border: #ffcdd2;
+            --warning: #e65100;
+            --warning-bg: #fff3e0;
+            --warning-border: #ffe0b2;
+            --info: #1565c0;
+            --info-bg: #e8f0fe;
+            --info-border: #bbdefb;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5f72;
+            --text-muted: #8b90a0;
+            --text-code: #2d3748;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .page-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .page-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .page-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .page-header p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-input);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Tab Panels */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        /* Step indicator */
+        .step-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            padding: 3px 8px;
+            background: var(--accent-bg);
+            border-radius: 4px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        label .required {
+            color: var(--error);
+        }
+
+        label .optional {
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: none;
+            font-size: 0.72rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 9px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.1);
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .custom-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 6px 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: border-color 0.2s;
+            font-size: 0.82rem;
+        }
+
+        .custom-checkbox:hover {
+            border-color: var(--accent);
+        }
+
+        .custom-checkbox input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: var(--accent);
+        }
+
+        .custom-checkbox span {
+            font-size: 0.82rem;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #388e3c;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ef6c00;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.75rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Request/Response Panels */
+        .req-res-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .req-res-panel {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .req-res-panel.visible {
+            display: block;
+        }
+
+        .panel-header {
+            padding: 8px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-header.request {
+            background: var(--info-bg);
+            color: var(--info);
+            border-bottom: 1px solid var(--info-border);
+        }
+
+        .panel-header.response-ok {
+            background: var(--success-bg);
+            color: var(--success);
+            border-bottom: 1px solid var(--success-border);
+        }
+
+        .panel-header.response-err {
+            background: var(--error-bg);
+            color: var(--error);
+            border-bottom: 1px solid var(--error-border);
+        }
+
+        .panel-body {
+            padding: 10px 12px;
+            background: var(--bg-code);
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .panel-body pre {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.75rem;
+            line-height: 1.55;
+            color: var(--text-code);
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .http-method {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .method-get {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .method-post {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* Token info box */
+        .token-info {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            color: var(--info);
+            line-height: 1.6;
+        }
+
+        .token-info strong {
+            font-weight: 700;
+        }
+
+        .token-value {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.72rem;
+            background: rgba(21, 101, 192, 0.08);
+            padding: 1px 4px;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .badge-error {
+            background: var(--error-bg);
+            color: var(--error);
+            border: 1px solid var(--error-border);
+        }
+
+        .badge-info {
+            background: var(--info-bg);
+            color: var(--info);
+            border: 1px solid var(--info-border);
+        }
+
+        /* Results Table */
+        .results-container {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 16px;
+            background: var(--bg-card);
+            display: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .results-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-sidebar);
+        }
+
+        .results-header h3 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .results-table th,
+        .results-table td {
+            text-align: left;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .results-table th {
+            background: var(--bg-sidebar);
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+
+        .results-table tr:hover {
+            background: var(--accent-bg);
+        }
+
+        .results-table td {
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 600;
+        }
+
+        .tag-gray {
+            background: #eceef1;
+            color: #5a5f72;
+        }
+
+        .tag-blue {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .tag-green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tag-purple {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .tag-orange {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: var(--border-light);
+            border-radius: 2px;
+            margin-top: 12px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Log panel */
+        .log-panel {
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: none;
+        }
+
+        .log-header {
+            padding: 8px 14px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .log-body {
+            padding: 10px 14px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            max-height: 200px;
+            overflow-y: auto;
+            background: var(--bg-code);
+        }
+
+        .log-entry {
+            padding: 2px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-ok {
+            color: var(--success);
+        }
+
+        .log-err {
+            color: var(--error);
+        }
+
+        .log-info {
+            color: var(--text-muted);
+        }
+
+        /* Modal for XML */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 900px;
+            height: 80vh;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-input);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .xml-viewer {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-code);
+            color: var(--text-code);
+            padding: 14px;
+            overflow: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            border: none;
+            resize: none;
+        }
+
+        /* Flow arrow between cards */
+        .flow-connector {
+            text-align: center;
+            padding: 6px 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .req-res-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="page-header">
+        <div class="page-header-inner">
+            <h1>Zirve E-Belge API</h1>
+            <p>E-Arsiv, E-Fatura, E-SMM ve E-Mustahsil Makbuzu - API Simulasyon Paneli</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('register', this)">Kayit</button>
+            <button class="tab-btn" onclick="switchTab('login', this)">Giris</button>
+            <button class="tab-btn" onclick="switchTab('fatura', this)">E-Belge Islemleri</button>
+        </div>
+
+        <!-- =============== REGISTER PANEL =============== -->
+        <div id="panel-register" class="tab-panel active">
+            <div class="card">
+                <div class="step-label">Adim 1 - Kullanici Kaydi</div>
+                <div class="card-title">Kullanici Kaydi</div>
+                <div class="card-subtitle">POST https://idmregister.zirveyazilim.net/Register</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ad <span class="required">*</span></label>
+                        <input type="text" id="reg-firstName" placeholder="ZEYNEP" value="ZEYNEP">
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad <span class="required">*</span></label>
+                        <input type="text" id="reg-lastName" placeholder="TOPRAK" value="TOPRAK">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" id="reg-email" placeholder="ornek@email.com" value="zeyneptoprak@obsios.com">
+                </div>
+                <div class="form-group">
+                    <label>Sifre <span class="required">*</span></label>
+                    <input type="password" id="reg-password" placeholder="********" value="123123">
+                </div>
+
+                <button class="btn btn-primary btn-full" id="btn-register" onclick="doRegister()">
+                    <span class="spinner" id="spinner-register"></span>
+                    <span>Kayit Ol</span>
+                </button>
+
+                <!-- Request / Response -->
+                <div class="req-res-container" id="reqres-register">
+                    <div class="req-res-panel" id="req-register">
+                        <div class="panel-header request">
+                            <span>Giden Istek</span>
+                            <span class="http-method method-post">POST</span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="req-register-body"></pre>
+                        </div>
+                    </div>
+                    <div class="req-res-panel" id="res-register">
+                        <div class="panel-header response-ok" id="res-register-header">
+                            <span>Gelen Yanit</span>
+                            <span class="status-badge badge-info" id="res-register-status"></span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="res-register-body"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============== LOGIN PANEL =============== -->
+        <div id="panel-login" class="tab-panel">
+            <div class="card">
+                <div class="step-label">Adim 2 - Giris</div>
+                <div class="card-title">Kullanici Girisi (Keycloak OAuth2)</div>
+                <div class="card-subtitle">POST https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/...</div>
+
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" id="login-email" placeholder="ornek@email.com" value="zeyneptoprak@obsios.com">
+                </div>
+                <div class="form-group">
+                    <label>Sifre <span class="required">*</span></label>
+                    <input type="password" id="login-password" placeholder="********" value="123123">
+                </div>
+
+                <button class="btn btn-primary btn-full" id="btn-login" onclick="doLogin()">
+                    <span class="spinner" id="spinner-login"></span>
+                    <span>Giris Yap</span>
+                </button>
+
+                <!-- Request / Response -->
+                <div class="req-res-container" id="reqres-login">
+                    <div class="req-res-panel" id="req-login">
+                        <div class="panel-header request">
+                            <span>Giden Istek</span>
+                            <span class="http-method method-post">POST</span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="req-login-body"></pre>
+                        </div>
+                    </div>
+                    <div class="req-res-panel" id="res-login">
+                        <div class="panel-header response-ok" id="res-login-header">
+                            <span>Gelen Yanit</span>
+                            <span class="status-badge badge-info" id="res-login-status"></span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="res-login-body"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Token info -->
+                <div class="token-info" id="login-token-info" style="display:none;">
+                    <strong>access_token:</strong> Login sonrasi alinan bu token, sonraki tum API isteklerinde
+                    <code>Authorization: Bearer {access_token}</code> header'inda kullanilir.<br>
+                    <strong>refresh_token:</strong> Access token suresi dolunca yeni token almak icin kullanilir.<br>
+                    <strong>Kullanim yeri:</strong> E-Belge Oturum Acma (fatura-auth) ve Fatura Sorgulama isteklerinde
+                    Bearer token olarak gonderilir.
+                </div>
+            </div>
+        </div>
+
+        <!-- =============== FATURA PANEL =============== -->
+        <div id="panel-fatura" class="tab-panel">
+
+            <!-- E-Belge Auth Card -->
+            <div class="card" id="fatura-auth-card">
+                <div class="step-label">Adim 3 - E-Belge Oturumu</div>
+                <div class="card-title">E-Belge Servis Dogrulamasi</div>
+                <div class="card-subtitle">POST https://ebelgeurl.zirveyazilim.net/api/v1/user-management/authenticate
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>E-Belge Kullanici Adi <span class="required">*</span></label>
+                        <input type="text" id="fatura-username" value="34600492">
+                    </div>
+                    <div class="form-group">
+                        <label>E-Belge Sifre <span class="required">*</span></label>
+                        <input type="text" id="fatura-password" value="730655">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Vergi Numarasi <span class="required">*</span></label>
+                        <input type="text" id="fatura-taxNumber" value="3460144264">
+                    </div>
+                    <div class="form-group">
+                        <label>Sirket ID</label>
+                        <input type="number" id="fatura-company" value="2">
+                    </div>
+                </div>
+
+                <button class="btn btn-success btn-full" id="btn-fatura-auth" onclick="doFaturaAuth()">
+                    <span class="spinner" id="spinner-fatura-auth"></span>
+                    <span>E-Belge Oturumu Ac</span>
+                </button>
+
+                <!-- Request / Response -->
+                <div class="req-res-container" id="reqres-fatura-auth">
+                    <div class="req-res-panel" id="req-fatura-auth">
+                        <div class="panel-header request">
+                            <span>Giden Istek</span>
+                            <span class="http-method method-post">POST</span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="req-fatura-auth-body"></pre>
+                        </div>
+                    </div>
+                    <div class="req-res-panel" id="res-fatura-auth">
+                        <div class="panel-header response-ok" id="res-fatura-auth-header">
+                            <span>Gelen Yanit</span>
+                            <span class="status-badge badge-info" id="res-fatura-auth-status"></span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="res-fatura-auth-body"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="token-info" id="fatura-auth-token-info" style="display:none;">
+                    <strong>userId (result):</strong> Bu deger, fatura sorgulama isteklerinde URL path'inde
+                    <code>/users/{userId}/documents</code> olarak kullanilir.<br>
+                    <strong>Authorization:</strong> Login'den alinan access_token burada da Bearer olarak
+                    gonderilmistir.
+                </div>
+            </div>
+
+            <div class="flow-connector">|</div>
+
+            <!-- Fetch Step -->
+            <div class="card" id="fatura-fetch-card" style="opacity: 0.5; pointer-events: none;">
+                <div class="step-label">Adim 4 - Fatura Sorgulama</div>
+                <div class="card-title">Toplu Belge Sorgulama</div>
+                <div class="card-subtitle">GET
+                    https://ebelgeurl.zirveyazilim.net/api/v1/user-management/users/{userId}/documents</div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label>Sorgulanacak Ay/Yil <span class="required">*</span></label>
+                        <input type="month" id="fetch-month" value="2026-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Mukellef VKN <span class="required">*</span></label>
+                        <input type="text" id="fetch-taxpayer-vkn" placeholder="2520057195" value="2520057195">
+                    </div>
+                    <div class="form-group">
+                        <label>Mukellef TCKN <span class="optional">(Opsiyonel)</span></label>
+                        <input type="text" id="fetch-taxpayer-tckn" placeholder="Bos birakilabilir" value="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Belge Yonu</label>
+                    <div class="checkbox-group">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="direction" value="2" checked>
+                            <span>Gelen [InvoiceWay=2]</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="direction" value="1">
+                            <span>Giden [InvoiceWay=1]</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Belge Turleri</label>
+                    <div class="checkbox-group">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="doctype" value="1" checked>
+                            <span>E-Fatura / E-Arsiv [DocumentType=1]</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="doctype" value="2">
+                            <span>E-Mustahsil Makbuzu [DocumentType=2]</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="doctype" value="3">
+                            <span>E-SMM [DocumentType=3]</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-warning btn-full" id="btn-fetch" onclick="startBatchFetch()">
+                    <span class="spinner" id="spinner-fetch"></span>
+                    <span id="btn-fetch-text">Sorgulamayi Baslat</span>
+                </button>
+
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div id="fetch-status"
+                    style="margin-top:8px; font-size:0.78rem; color:var(--text-muted); text-align:center;"></div>
+            </div>
+
+            <!-- Log Panel -->
+            <div class="log-panel" id="log-panel">
+                <div class="log-header">Istek Gunlugu</div>
+                <div class="log-body" id="log-body"></div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="results-container" id="results-container">
+                <div class="results-header">
+                    <h3>Sorgu Sonuclari</h3>
+                    <span class="tag tag-gray" id="results-count">0 Belge</span>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Yon</th>
+                                <th>Tur</th>
+                                <th>Belge No</th>
+                                <th>Mukellef</th>
+                                <th>Tutar</th>
+                                <th>Islem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- XML Modal -->
+            <div class="modal-overlay" id="xml-modal">
+                <div class="modal">
+                    <div class="modal-header">
+                        <span class="modal-title">Belge Icerigi</span>
+                        <button class="modal-close" onclick="closeModal()">x</button>
+                    </div>
+                    <div class="modal-body">
+                        <textarea class="xml-viewer" id="xml-content" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last Request Detail -->
+            <div class="card" id="last-request-card" style="display:none; margin-top:16px;">
+                <div class="card-title">Son Istek Detayi</div>
+                <div class="req-res-container">
+                    <div class="req-res-panel visible" id="req-last">
+                        <div class="panel-header request">
+                            <span>Giden Istek</span>
+                            <span class="http-method method-get">GET</span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="req-last-body"></pre>
+                        </div>
+                    </div>
+                    <div class="req-res-panel visible" id="res-last">
+                        <div class="panel-header response-ok" id="res-last-header">
+                            <span>Gelen Yanit</span>
+                            <span class="status-badge badge-info" id="res-last-status"></span>
+                        </div>
+                        <div class="panel-body">
+                            <pre id="res-last-body"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== STATE =====
+        let currentAccessToken = '';
+        let currentRefreshToken = '';
+        let faturaUserId = '';
+        let isFetching = false;
+        let foundDocuments = [];
+        let currentTenantId = '';
+
+        // ===== TAB SWITCHING =====
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ===== UTILITY =====
+        function showSpinner(id) { document.getElementById(id).style.display = 'inline-block'; }
+        function hideSpinner(id) { document.getElementById(id).style.display = 'none'; }
+
+        function showReqRes(prefix, reqData, resData, isSuccess, statusCode) {
+            // Show request panel
+            const reqPanel = document.getElementById('req-' + prefix);
+            if (reqPanel) {
+                reqPanel.classList.add('visible');
+                document.getElementById('req-' + prefix + '-body').textContent =
+                    typeof reqData === 'string' ? reqData : JSON.stringify(reqData, null, 2);
+            }
+
+            // Show response panel
+            const resPanel = document.getElementById('res-' + prefix);
+            if (resPanel) {
+                resPanel.classList.add('visible');
+                const header = document.getElementById('res-' + prefix + '-header');
+                header.className = 'panel-header ' + (isSuccess ? 'response-ok' : 'response-err');
+                document.getElementById('res-' + prefix + '-status').textContent = statusCode || '';
+                document.getElementById('res-' + prefix + '-status').className =
+                    'status-badge ' + (isSuccess ? 'badge-success' : 'badge-error');
+                document.getElementById('res-' + prefix + '-body').textContent =
+                    typeof resData === 'string' ? resData : JSON.stringify(resData, null, 2);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('xml-modal').style.display = 'none';
+        }
+
+        function truncateToken(token, len) {
+            if (!token) return '';
+            len = len || 40;
+            if (token.length <= len) return token;
+            return token.substring(0, len) + '...';
+        }
+
+        // ===== 1. REGISTER =====
+        async function doRegister() {
+            const btn = document.getElementById('btn-register');
+            btn.disabled = true;
+            showSpinner('spinner-register');
+
+            const payload = {
+                firstName: document.getElementById('reg-firstName').value,
+                lastName: document.getElementById('reg-lastName').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-password').value,
+            };
+
+            // Show request
+            const reqInfo = {
+                method: 'POST',
+                url: 'https://idmregister.zirveyazilim.net/Register',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: {
+                    'model[firstName]': payload.firstName,
+                    'model[lastName]': payload.lastName,
+                    'model[email]': payload.email,
+                    'model[password]': '******',
+                    'model[repeatPassword]': '******',
+                    'model[acceptTermsOfService]': 'true',
+                    'model[acceptProcessingPersonalData]': 'true',
+                    'model[acceptInformationSharing]': 'true'
+                }
+            };
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                const isOk = json.success && json.data && !json.data.isError;
+                showReqRes('register', reqInfo, json, isOk, json.statusCode || res.status);
+            } catch (err) {
+                showReqRes('register', reqInfo, { error: err.message }, false, 'Hata');
+            }
+            hideSpinner('spinner-register');
+            btn.disabled = false;
+        }
+
+        // ===== 2. LOGIN =====
+        async function doLogin() {
+            const btn = document.getElementById('btn-login');
+            btn.disabled = true;
+            showSpinner('spinner-login');
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const reqInfo = {
+                aciklama: 'Login islemi 3 adimdan olusur:',
+                adim_1: 'GET login sayfasi -> form action URL alinir',
+                adim_2: 'POST credentials -> 302 redirect + authorization code',
+                adim_3: 'POST code -> Token endpoint -> access_token + refresh_token',
+                credentials: { email: email, password: '******' },
+                token_endpoint: 'https://onlinekullanici.zirveyazilim.net/auth/realms/Zirve/protocol/openid-connect/token',
+                grant_type: 'authorization_code',
+                client_id: 'zirve-desktop'
+            };
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const json = await res.json();
+
+                if (json.success && json.tokens) {
+                    currentAccessToken = json.tokens.access_token;
+                    currentRefreshToken = json.tokens.refresh_token || '';
+
+                    // Extract tenantId from token
+                    try {
+                        const payload = JSON.parse(atob(currentAccessToken.split('.')[1]));
+                        if (payload.tenants && payload.tenants.length > 0) {
+                            currentTenantId = payload.tenants[0];
+                        }
+                    } catch (e) { }
+
+                    // Show token info
+                    document.getElementById('login-token-info').style.display = 'block';
+
+                    showReqRes('login', reqInfo, {
+                        success: true,
+                        message: json.message,
+                        tokens: {
+                            access_token: truncateToken(json.tokens.access_token, 80) + ' ...',
+                            refresh_token: truncateToken(json.tokens.refresh_token, 80) + ' ...',
+                            expires_in: json.tokens.expires_in,
+                            token_type: json.tokens.token_type,
+                            scope: json.tokens.scope
+                        }
+                    }, true, json.statusCode || 200);
+                } else {
+                    showReqRes('login', reqInfo, json, false, json.statusCode || 'Hata');
+                }
+            } catch (err) {
+                showReqRes('login', reqInfo, { error: err.message }, false, 'Hata');
+            }
+            hideSpinner('spinner-login');
+            btn.disabled = false;
+        }
+
+        // ===== 3. FATURA AUTH =====
+        async function doFaturaAuth() {
+            if (!currentAccessToken) {
+                alert('Once Login olunuz!');
+                return;
+            }
+            const btn = document.getElementById('btn-fatura-auth');
+            btn.disabled = true;
+            showSpinner('spinner-fatura-auth');
+
+            const username = document.getElementById('fatura-username').value;
+            const password = document.getElementById('fatura-password').value;
+            const taxNumber = document.getElementById('fatura-taxNumber').value;
+            const company = document.getElementById('fatura-company').value;
+
+            const reqInfo = {
+                method: 'POST',
+                url: 'https://ebelgeurl.zirveyazilim.net/api/v1/user-management/authenticate',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + truncateToken(currentAccessToken, 50) + '...',
+                    'User-Agent': 'Zirve'
+                },
+                body: {
+                    username: username,
+                    password: '******',
+                    taxNumber: taxNumber,
+                    sourceApplication: 'Musavir',
+                    company: parseInt(company)
+                },
+                not: 'Authorization header\'daki token, Login adiminda alinan access_token\'dir.'
+            };
+
+            try {
+                const res = await fetch('/api/fatura-auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accessToken: currentAccessToken,
+                        username, password, taxNumber, company
+                    })
+                });
+                const json = await res.json();
+
+                if (json.success && json.data && (json.data.result || json.data.id)) {
+                    faturaUserId = json.data.result || json.data.id;
+                    const fetchCard = document.getElementById('fatura-fetch-card');
+                    fetchCard.style.opacity = '1';
+                    fetchCard.style.pointerEvents = 'auto';
+                    btn.textContent = 'Oturum Acildi';
+                    btn.className = 'btn btn-success btn-full';
+
+                    document.getElementById('fatura-auth-token-info').style.display = 'block';
+
+                    showReqRes('fatura-auth', reqInfo, json.data, true, json.statusCode || 200);
+                } else {
+                    showReqRes('fatura-auth', reqInfo, json.data || json, false, json.statusCode || 'Hata');
+                }
+            } catch (err) {
+                showReqRes('fatura-auth', reqInfo, { error: err.message }, false, 'Hata');
+            }
+            hideSpinner('spinner-fatura-auth');
+            btn.disabled = false;
+        }
+
+        // ===== 4. BATCH FETCH =====
+        async function startBatchFetch() {
+            if (isFetching) return;
+            isFetching = true;
+            foundDocuments = [];
+            document.getElementById('results-body').innerHTML = '';
+            document.getElementById('results-container').style.display = 'block';
+            document.getElementById('log-panel').style.display = 'block';
+            document.getElementById('log-body').innerHTML = '';
+            document.getElementById('last-request-card').style.display = 'block';
+
+            const progress = document.getElementById('progress-bar');
+            const status = document.getElementById('fetch-status');
+            const btn = document.getElementById('btn-fetch');
+            const targetVkn = document.getElementById('fetch-taxpayer-vkn').value.trim();
+            const targetTckn = document.getElementById('fetch-taxpayer-tckn').value.trim();
+
+            if (!targetVkn) {
+                alert('Mukellef VKN bilgisi zorunludur!');
+                isFetching = false;
+                return;
+            }
+
+            btn.disabled = true;
+            document.getElementById('progress-container').style.display = 'block';
+            showSpinner('spinner-fetch');
+
+            const monthStr = document.getElementById('fetch-month').value;
+            const directions = Array.from(document.querySelectorAll('input[name="direction"]:checked')).map(cb => cb.value);
+            const docTypes = Array.from(document.querySelectorAll('input[name="doctype"]:checked')).map(cb => cb.value);
+
+            if (directions.length === 0 || docTypes.length === 0) {
+                alert('Lutfen en az bir Yon ve Belge Tipi seciniz.');
+                isFetching = false;
+                btn.disabled = false;
+                hideSpinner('spinner-fetch');
+                return;
+            }
+
+            const [year, month] = monthStr.split('-');
+            const daysInMonth = new Date(year, month, 0).getDate();
+            const dates = [];
+            for (let i = 1; i <= daysInMonth; i++) {
+                dates.push(`${year}/${month}/${String(i).padStart(2, '0')}`);
+            }
+
+            const totalSteps = dates.length * directions.length * docTypes.length;
+            let currentStep = 0;
+
+            status.textContent = 'Toplam ' + totalSteps + ' istek yapilacak...';
+            addLog('Sorgulama baslatiliyor: ' + monthStr, 'info');
+
+            for (const date of dates) {
+                for (const dir of directions) {
+                    const dirName = dir == '2' ? 'Gelen' : 'Giden';
+
+                    for (const type of docTypes) {
+                        let typeName = 'Belirsiz';
+                        if (type == '1') typeName = 'E-Fat/Arsiv';
+                        if (type == '2') typeName = 'Mustahsil';
+                        if (type == '3') typeName = 'SMM';
+
+                        status.textContent = 'Sorgulanyor: ' + date + ' - ' + dirName + ' - ' + typeName;
+
+                        // Build request body
+                        const reqBody = {
+                            accessToken: currentAccessToken,
+                            userId: faturaUserId,
+                            taxPayerTaxNumber: targetVkn,
+                            date: date,
+                            invoiceWay: dir,
+                            documentType: type
+                        };
+
+                        // Only add TCKN if provided
+                        if (targetTckn) {
+                            reqBody.taxPayerIdentityNumber = targetTckn;
+                        }
+
+                        // Build display URL
+                        let displayUrl = 'GET /api/v1/user-management/users/' + faturaUserId + '/documents?';
+                        displayUrl += 'TaxPayerTaxNumber=' + targetVkn;
+                        if (targetTckn) displayUrl += '&TaxPayerIdentityNumber=' + targetTckn;
+                        displayUrl += '&Date=' + date;
+                        displayUrl += '&InvoiceWay=' + dir;
+                        displayUrl += '&DocumentType=' + type;
+
+                        try {
+                            const res = await fetch('/api/fatura-documents', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(reqBody)
+                            });
+
+                            const json = await res.json();
+
+                            // Update last request panel
+                            document.getElementById('req-last-body').textContent =
+                                displayUrl + '\n\nHost: ebelgeurl.zirveyazilim.net\nAuthorization: Bearer ' + truncateToken(currentAccessToken, 30) + '...\nUser-Agent: Zirve';
+                            document.getElementById('res-last-body').textContent =
+                                JSON.stringify(json.data || json, null, 2);
+                            document.getElementById('res-last-status').textContent = json.statusCode || '';
+
+                            if (json.success && json.data && json.data.isSuccess && json.data.result && json.data.result.length > 0) {
+                                addLog('BULUNDU: ' + date + ' | ' + dirName + ' | ' + typeName + ' | ' + json.data.result.length + ' adet', 'ok');
+                                const resHeader = document.getElementById('res-last-header');
+                                resHeader.className = 'panel-header response-ok';
+                                document.getElementById('res-last-status').className = 'status-badge badge-success';
+
+                                for (const doc of json.data.result) {
+                                    doc._requestType = type;
+                                    doc._direction = dir;
+                                    doc._date = date;
+                                    addResultRow(doc);
+                                    foundDocuments.push(doc);
+                                }
+                            } else {
+                                const resHeader = document.getElementById('res-last-header');
+                                resHeader.className = 'panel-header response-ok';
+                                document.getElementById('res-last-status').className = 'status-badge badge-info';
+                            }
+
+                        } catch (err) {
+                            addLog('HATA: ' + date + ' istegi basarisiz: ' + err.message, 'err');
+                        }
+
+                        currentStep++;
+                        progress.style.width = ((currentStep / totalSteps) * 100) + '%';
+
+                        await new Promise(r => setTimeout(r, 100));
+                    }
+                }
+            }
+
+            status.textContent = 'Islem Tamamlandi. Toplam ' + foundDocuments.length + ' belge bulundu.';
+            document.getElementById('btn-fetch-text').textContent = 'Tekrar Sorgula';
+            btn.disabled = false;
+            hideSpinner('spinner-fetch');
+            isFetching = false;
+        }
+
+        // ===== RESULT ROW =====
+        function addResultRow(doc) {
+            const tbody = document.getElementById('results-body');
+            const tr = document.createElement('tr');
+
+            const dirLabel = doc._direction == '2'
+                ? '<span class="tag tag-green">Gelen</span>'
+                : '<span class="tag tag-blue">Giden</span>';
+
+            let typeLabel = '<span class="tag tag-gray">Diger</span>';
+            if (doc._requestType == '1') typeLabel = '<span class="tag tag-purple">E-Fatura/Arsiv</span>';
+            if (doc._requestType == '2') typeLabel = '<span class="tag tag-orange">Mustahsil</span>';
+            if (doc._requestType == '3') typeLabel = '<span class="tag tag-blue">SMM</span>';
+
+            const amount = doc.amountPayable || doc.pagableAmount || 0;
+
+            tr.innerHTML = `
+                <td>${doc._date}</td>
+                <td>${dirLabel}</td>
+                <td>${typeLabel}</td>
+                <td style="font-family:monospace; font-weight:600; color:var(--text-primary);">${doc.documentNumber}</td>
+                <td>
+                    <div style="font-size:0.78rem; font-weight:600;">${doc.taxpayerTitle || doc.sellerTitle || '-'}</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted);">${doc.taxpayerTaxNumber || doc.sellerTaxNumber || '-'}</div>
+                </td>
+                <td style="font-weight:600;">${amount} TL</td>
+                <td>
+                    <button class="btn btn-sm btn-primary" onclick='viewXml(${JSON.stringify(doc).replace(/'/g, "&#39;")})'>XML</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+            document.getElementById('results-count').textContent = foundDocuments.length + ' Belge';
+        }
+
+        // ===== LOG =====
+        function addLog(msg, type) {
+            const log = document.getElementById('log-body');
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            const time = new Date().toLocaleTimeString('tr-TR');
+
+            let cls = 'log-info';
+            if (type === 'ok') cls = 'log-ok';
+            if (type === 'err') cls = 'log-err';
+
+            div.innerHTML = '<span style="color:var(--text-muted);">[' + time + ']</span> <span class="' + cls + '">' + msg + '</span>';
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // ===== XML VIEWING =====
+        async function viewXml(doc) {
+            const taxNum = doc.sellerTaxNumber || doc.taxpayerTaxNumber;
+            const docId = doc.documentNumber;
+
+            if (!taxNum || !docId) {
+                alert('Belge numarasi veya Vergi No eksik!');
+                return;
+            }
+
+            const contentArea = document.getElementById('xml-content');
+            contentArea.value = 'Yukleniyor...';
+            document.getElementById('xml-modal').style.display = 'flex';
+
+            // Show in last request panel
+            const displayUrl = 'GET /api/v1/user-management/users/' + faturaUserId + '/sellers/' + taxNum + '/documents/' + docId;
+            document.getElementById('req-last-body').textContent =
+                displayUrl + '\n\nHost: ebelgeurl.zirveyazilim.net\nAuthorization: Bearer ' + truncateToken(currentAccessToken, 30) + '...\nUser-Agent: Zirve';
+
+            try {
+                const res = await fetch('/api/fatura-xml', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accessToken: currentAccessToken,
+                        userId: faturaUserId,
+                        sellerTaxNumber: taxNum,
+                        documentId: docId
+                    })
+                });
+
+                const json = await res.json();
+                document.getElementById('res-last-body').textContent = JSON.stringify(json, null, 2).substring(0, 500);
+                document.getElementById('res-last-status').textContent = json.statusCode || '';
+
+                if (json.success) {
+                    contentArea.value = typeof json.data === 'object' ? JSON.stringify(json.data, null, 2) : json.data;
+                } else {
+                    contentArea.value = 'Hata: ' + JSON.stringify(json);
+                }
+            } catch (err) {
+                contentArea.value = 'Istek Hatasi: ' + err.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+payload giden istek
+
+POST https://idmregister.zirveyazilim.net/Register HTTP/1.1
+Host: idmregister.zirveyazilim.net
+Connection: keep-alive
+Content-Length: 428
+sec-ch-ua-platform: "Windows"
+X-Requested-With: XMLHttpRequest
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0
+Accept: */*
+sec-ch-ua: "Not(A:Brand";v="8", "Chromium";v="144", "Microsoft Edge";v="144", "Microsoft Edge WebView2";v="144"
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+sec-ch-ua-mobile: ?0
+Origin: https://idmregister.zirveyazilim.net
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: https://idmregister.zirveyazilim.net/register
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: tr,en;q=0.9,en-GB;q=0.8,en-US;q=0.7
+Cookie: .AspNetCore.Antiforgery.9TtSrW0hzOs=CfDJ8N96Q36bieRHg48lE3HOK6Clkj2WDIposAHobf02LPzbTSNBgNCLp6oWFRndzgld2TMkWl5ZWcBJYim_YMzMnd5iPGhDggA-Na799ld47T801Dk_KijGbGHi2mCg1ayE71ZQ7ZCh2ubbcEV_UR_q4x4; _cfuvid=HQz9EgBLeEGZ_NJ9OrJMXKNAqG7JjlxRbubHZ79uo5s-1770744573.1772354-1.0.1.1-HVkAkBl6j84Qhs9pJHZqbgcElT_thFbiQP68qSqm3wU; __cf_bm=YmEDC7w6Lc.x4cVZINH_CG5ui0Azq13GLGaffvzVXNY-1770744582.090668-1.0.1.1-fpDZVz74Gr.fFykial2BtV74PDVOKW3Jb1Kh1TCSBPQ5pK64lOSNyX4RI9Ytlo8RrPvMsdAxA3ue8LATwkucsK23e_uhhnQduAYwo95I5Y0W2NIQX.JgcoccjDY5O76w
+
+model%5BfirstName%5D=ZEYNEP&model%5BlastName%5D=TOPRAK&model%5Bemail%5D=zeyneptoprak%40obsios.com&model%5Bpassword%5D=123123&model%5BrepeatPassword%5D=123123&model%5BacceptTermsOfService%5D=true&model%5BacceptProcessingPersonalData%5D=true&model%5BacceptInformationSharing%5D=true&model%5Bcredentials%5D%5B0%5D%5Bvalue%5D=123123&model%5Bcredentials%5D%5B0%5D%5Btemporary%5D=false&model%5Bcredentials%5D%5B0%5D%5Btype%5D=password
+
+
+response gelen cevap
+
+HTTP/1.1 200 OK
+Date: Tue, 10 Feb 2026 17:30:36 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+set-cookie: __cf_bm=yRpXIUZ4v4speNIHoJNAX_yrg4fO5dFqOs1z9FZLCZw-1770744634.491344-1.0.1.1-Q_5tj0rbUTA90TOv4HIWymBL3aq3susQiAfKsrqItdZ1xTE8o5URHiU3Q6Sm5kbh3lVvm_KdWfUUwxlg8LYIEdlTaeMOQbhEfcb751l3oIpsfTHlIndPR52v1PdKiZSN; HttpOnly; Secure; Path=/; Domain=zirveyazilim.net; Expires=Tue, 10 Feb 2026 18:00:36 GMT
+cf-cache-status: DYNAMIC
+Content-Encoding: gzip
+Server: cloudflare
+CF-RAY: 9cbd55cd9cb5bc3c-IST
+
+a8
+        $   0D  *    ek    d    B8 L  |e +Q&9x   L /   # ,,<J  
+hc  a   1D "ǲ P  Բ   &H [ j  F   Ϋ  j   oЛ~]
+
+*** FIDDLER: RawDisplay truncated at 128 characters. Right-click to disable truncation. ***
+
+HTTP/1.1 200 OK
+Date: Tue, 10 Feb 2026 17:30:36 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+set-cookie: __cf_bm=yRpXIUZ4v4speNIHoJNAX_yrg4fO5dFqOs1z9FZLCZw-1770744634.491344-1.0.1.1-Q_5tj0rbUTA90TOv4HIWymBL3aq3susQiAfKsrqItdZ1xTE8o5URHiU3Q6Sm5kbh3lVvm_KdWfUUwxlg8LYIEdlTaeMOQbhEfcb751l3oIpsfTHlIndPR52v1PdKiZSN; HttpOnly; Secure; Path=/; Domain=zirveyazilim.net; Expires=Tue, 10 Feb 2026 18:00:36 GMT
+cf-cache-status: DYNAMIC
+Content-Encoding: gzip
+Server: cloudflare
+CF-RAY: 9cbd55cd9cb5bc3c-IST
+
+JSON
+email=zeyneptoprak@obsios.com
+isError=False
+message=Hesap başarılı bir şekilde oluşturuldu.
+username=3e5ade11-f1eb-426f-97fb-3968d0f5ef59
+
+
+bu yukarı başarılı kayıt olma isteğiydi 
+
+aşağı başarısız
+
+HTTP/1.1 200 OK
+Date: Tue, 10 Feb 2026 17:37:13 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+set-cookie: __cf_bm=Ut3u5ZGgMPwStq5gUKuzmKydtni9MtJQ6TCdRJWxh4k-1770745032.6537206-1.0.1.1-3szfO6LtYfM3XJays3lyC4QEV1JRD1OkXTH9kS8XQfP3jtAXhVQ30z4ikvuGO5THRM3CX4Oa0_1mkn3HBO8d0My45HgTRhO1tQVjtIWHc5T2sc7t_XVUPQvrKTzcdrqu; HttpOnly; Secure; Path=/; Domain=zirveyazilim.net; Expires=Tue, 10 Feb 2026 18:07:13 GMT
+cf-cache-status: DYNAMIC
+Content-Encoding: gzip
+Server: cloudflare
+CF-RAY: 9cbd5f861d54ae50-IST
+
+
+JSON
+isError=True
+message=ZEYNEP TOPRAK için kullanıcı kaydı Zirve Online Kullanıcı sistemi üzerinde mevcut.!
+username=
